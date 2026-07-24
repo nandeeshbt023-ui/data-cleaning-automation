@@ -1,0 +1,40 @@
+======================================================================
+DATA CLEANING RUN — 2026-07-24 05:11:35
+======================================================================
+
+[LOAD] Loaded raw file: /home/claude/raw_sales_data.csv
+[LOAD] Initial shape: 624 rows x 8 columns
+[LOAD] Missing values per column:
+OrderID        0
+Date           0
+Customer       0
+Category       0
+Region        55
+Quantity      54
+Price         35
+TotalSales    87
+[LOAD] Fully duplicated rows: 24
+
+[STANDARDIZE] Category values normalized to ['Clothing', 'Electronics', 'Furniture', 'Groceries', 'Stationery']
+[STANDARDIZE] Dates parsed to a single YYYY-MM-DD format. Unparseable dates: 0
+
+[DEDUPE] Removed 24 fully duplicated rows.
+[DEDUPE] Removed 5 additional rows with duplicate OrderID (kept first occurrence).
+
+[MISSING] Region: 53 missing values filled with 'Unknown'.
+[MISSING] Quantity: 53 missing values filled with column median (10.0).
+[MISSING] Price: 34 missing values filled with category median price.
+
+[VALIDATE] Final shape: 595 rows x 8 columns
+[VALIDATE] Remaining missing values:
+OrderID       0
+Date          0
+Customer      0
+Category      0
+Region        0
+Quantity      0
+Price         0
+TotalSales    0
+[VALIDATE] Rows removed overall: 29 (4.6%)
+
+[SAVE] Cleaned data written to /home/claude/outputs/cleaned_sales_data.csv
